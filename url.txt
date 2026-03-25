@@ -1,0 +1,5 @@
+http://localhost/phpmyadmin/index.php?route=/server/databases
+
+http://localhost/skill-academy/    
+
+http://localhost/skill-academy/admin/login.php
