@@ -284,11 +284,7 @@ body::after{
     <p class="sub">Restricted access. Authorized personnel only.</p>
 
     <!-- DEFAULT CREDENTIALS INFO BOX -->
-    <div class="info-box">
-      📧 Default Admin Email: <strong>admin@skillacademy.com</strong><br>
-      🔑 Default Password: <strong>Admin@12345</strong><br>
-      ⚠️ Please change your password after first login.
-    </div>
+    
 
     <?php if ($locked): ?>
     <div class="alert-lock">
