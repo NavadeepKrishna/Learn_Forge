@@ -289,7 +289,7 @@ $avatarColor= $bgColors[$uid % count($bgColors)];
       </div>
       <div class="dfield"><label>Date of Birth</label><input type="date" name="dob" value="<?= htmlspecialchars($profile['dob']??'') ?>"></div>
       <div class="dfield"><label>Phone</label><input type="tel" name="phone" placeholder="+91 9876543210" value="<?= htmlspecialchars($profile['phone']??'') ?>"></div>
-      <div class="dfield"><label>Current Education</label><input type="text" name="education" placeholder="e.g. B.Tech CSE" value="<?= htmlspecialchars($profile['education']??'') ?>"></div>
+      <div class="dfield"><label>Current Designation</label><input type="text" name="education" placeholder="e.g. Software Engineer, Student" value="<?= htmlspecialchars($profile['education']??'') ?>"></div>
       <div class="dfield"><label>Bio</label><textarea name="bio" placeholder="Tell us about yourself..."><?= htmlspecialchars($profile['bio']??'') ?></textarea></div>
       <button type="submit" class="btn-save">💾 Save Profile</button>
     </form>
@@ -510,6 +510,12 @@ $avatarColor= $bgColors[$uid % count($bgColors)];
               <?php else: ?>
               <div style="text-align:center;padding:20px;color:var(--muted);font-size:.85rem;">No students enrolled yet.</div>
               <?php endif; ?>
+              <!-- MANAGE BUTTON -->
+              <div style="padding:10px 0 4px;border-top:1px solid var(--border);margin-top:10px;display:flex;gap:10px;">
+                <a href="../courses/course_detail.php?id=<?= (int)$c['id'] ?>" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--grad,linear-gradient(135deg,#10b981,#06b6d4));color:#fff;border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">👁 Preview</a>
+                <a href="../courses/manage_content.php?course_id=<?= (int)$c['id'] ?>" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3);border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">✏️ Manage</a>
+                <a href="instructor_manage.php?course_id=<?= (int)$c['id'] ?>" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);color:#818cf8;border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">⚙️ Manage Content</a>
+              </div>
             </div>
           </div>
           <?php endforeach; ?>
