@@ -1,0 +1,26 @@
+#Step 1: Go to your chat folder
+
+cd C:\xampp\htdocs\skill-academy\chat
+
+# Step 2: Install all packages (takes 1-2 minutes)
+
+npm install
+
+# You will see a progress bar and then "added X packages"
+
+node server.js
+
+# Install PM2 globally (only do this once ever)
+
+npm install -g pm2
+
+# Go to chat folder
+
+cd C:\xampp\htdocs\skill-academy\chat
+
+# Start the server using PM2
+
+pm2 start ecosystem.config.js
+
+# Save so it restarts after reboot
+pm2 save

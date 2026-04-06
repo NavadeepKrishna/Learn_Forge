@@ -27,9 +27,14 @@ $data = $stmt->get_result()->fetch_assoc();
 
 if (!$data) { header("Location: ../courses/course_detail.php?id=$cid"); exit(); }
 
-$cert_no = $data['cert_number'] ?? 'LF-'.strtoupper(substr(md5($uid.'-'.$cid),0,8));
-$issued  = $data['issued_at'] ? date('d F Y', strtotime($data['issued_at'])) : date('d F Y');
-$inst    = $data['instructor_name'] ?? 'LearnForge Expert';
+$cert_no    = $data['cert_number'] ?? 'LF-'.strtoupper(substr(md5($uid.'-'.$cid),0,8));
+$issued     = $data['issued_at'] ? date('d F Y', strtotime($data['issued_at'])) : date('d F Y');
+$inst       = $data['instructor_name'] ?? 'LearnForge Expert';
+
+// Generate verify URL and QR code
+$protocol   = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$verify_url = $protocol . '://' . $_SERVER['HTTP_HOST'] . '/skill-academy/certificate/verify.php?id=' . urlencode($cert_no);
+$qr_url     = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&color=0f766e&data=' . urlencode($verify_url);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -125,7 +130,7 @@ body{background:#f0f4f8;font-family:'Outfit',sans-serif;min-height:100vh;display
   min-height:600px;
 }
 
-.cert-logo-row{display:flex;align-items:center;gap:16px;margin-bottom:6px;}
+.cert-logo-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:6px;}
 .cert-logo-badge{
   width:58px;height:58px;
   background:linear-gradient(135deg,#0f766e,#0891b2);
@@ -172,7 +177,7 @@ body{background:#f0f4f8;font-family:'Outfit',sans-serif;min-height:100vh;display
 .cert-inst strong{color:#0f766e;}
 
 .cert-footer{
-  display:flex;justify-content:space-between;align-items:flex-end;
+  display:flex;justify-content:space-between;align-items:center;
   width:100%;margin-top:auto;
   padding-top:20px;border-top:1px solid rgba(15,118,110,.2);
 }
@@ -258,19 +263,22 @@ body{background:#f0f4f8;font-family:'Outfit',sans-serif;min-height:100vh;display
     </div>
 
     <div class="cert-footer">
-      <div class="cfi" style="text-align:left;">
+      <div class="cfi" style="text-align:left;flex:1;">
         <div class="cfi-label">Certificate No.</div>
         <div class="cfi-val" style="font-family:'Courier New',monospace;color:#0f766e;font-size:.9rem;"><?= htmlspecialchars($cert_no) ?></div>
         <div class="cfi-label" style="margin-top:8px;">Date of Completion</div>
         <div class="cfi-val"><?= $issued ?></div>
       </div>
 
-      <div class="cfi">
-        <div class="cert-seal">🏆</div>
-        <div class="cfi-label">Official Seal</div>
+      <!-- QR CODE — centered, equal width column -->
+      <div class="cfi" style="text-align:center;flex:1;">
+        <img src="<?= $qr_url ?>" alt="Verify Certificate" width="140" height="140"
+             style="border-radius:8px;border:2px solid rgba(15,118,110,.25);padding:6px;background:#fff;display:block;margin:0 auto;">
+        <div class="cfi-label" style="margin-top:6px;">Scan to Verify</div>
+        <div style="font-size:.55rem;color:#9ca3af;margin-top:2px;font-family:'Courier New',monospace;"><?= htmlspecialchars($cert_no) ?></div>
       </div>
 
-      <div class="cfi cert-sig" style="text-align:right;">
+      <div class="cfi cert-sig" style="text-align:right;flex:1;">
         <div class="cert-sig-name"><?= htmlspecialchars($inst) ?></div>
         <div class="cert-sig-line"></div>
         <div class="cfi-val"><?= htmlspecialchars($inst) ?></div>

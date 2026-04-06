@@ -491,40 +491,83 @@ $certDate=date('d M Y');
   </div>
 </div>
 
-<!-- CERTIFICATE PREVIEW MODAL -->
+<!-- CERTIFICATE PREVIEW MODAL — white design matching download.php -->
 <div class="modal-overlay" id="certModal" onclick="if(event.target===this)closeCertPreview()">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeCertPreview()">✕</button>
-    <div style="text-align:center;margin-bottom:12px;font-size:.8rem;color:var(--sub);">🏆 <?= $enrolled&&$completed?'Your Certificate of Completion':'Sample Certificate Preview' ?></div>
+  <div class="modal-box" style="max-width:840px;background:#f0f4f8;border:none;padding:20px;">
+    <button class="modal-close" onclick="closeCertPreview()" style="color:#374151;background:rgba(0,0,0,.1);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:.9rem;">✕</button>
+    <p style="text-align:center;font-size:.78rem;color:#6b7280;margin-bottom:12px;">
+      🏆 <?= $enrolled&&$completed ? 'Your Certificate of Completion' : 'Sample Certificate Preview' ?>
+    </p>
 
-    <!-- CERTIFICATE CONTENT (printable) -->
-    <div class="cpw" id="certContent">
-      <div class="clb"></div><div class="crb"></div>
-      <div class="cwm">LEARNFORGE</div>
-      <div class="ci">
-        <div class="clr"><div class="clb2">🔥</div><div><div class="con">LearnForge</div><div class="ctag">Excellence in Professional Development</div></div></div>
-        <div class="cdiv"><div class="cdl"></div><div class="cdd"></div><div class="cdr"></div></div>
-        <div class="cmt">Certificate of Completion</div>
-        <div style="font-size:.65rem;color:#6b7280;margin-bottom:4px;">This is to certify that</div>
-        <div class="csn"><?= $enrolled&&$completed?htmlspecialchars($_SESSION['name']??'Your Name'):'Your Name Here' ?></div>
-        <div style="font-size:.65rem;color:#6b7280;margin-bottom:4px;">has successfully completed</div>
-        <div class="cct"><?= htmlspecialchars($course['title']) ?></div>
-        <div class="csi">Duration: <?= htmlspecialchars($course['duration']??'3 Months') ?> · Level: <?= htmlspecialchars($course['level']??'Beginner') ?></div>
-        <div class="cil">Instructed by: <span><?= $instName ?></span></div>
-        <div class="cdiv"><div class="cdl"></div><div class="cdd"></div><div class="cdr"></div></div>
-        <div class="cfr">
-          <div style="text-align:left;"><div class="cfl">Certificate No.</div><div class="cfv" style="font-family:'Courier New',monospace;color:#0f766e;"><?= $certNum ?></div><div class="cfl" style="margin-top:5px;">Date</div><div class="cfv"><?= $certDate ?></div></div>
-          <div style="text-align:center;"><div class="cseal">🏆</div><div class="cfl">Official Seal</div></div>
-          <div style="text-align:right;"><div style="font-family:'Playfair Display',serif;font-size:.82rem;color:#0f766e;margin-bottom:2px;font-style:italic;"><?= $instName ?></div><div class="csigl"></div><div class="cfv"><?= $instName ?></div><div class="cfl">Course Instructor</div></div>
+    <!-- WHITE CERTIFICATE matching download.php exactly -->
+    <div id="certContent" style="background:#fff;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 6px 28px rgba(0,0,0,.12);">
+      <!-- Side bands -->
+      <div style="position:absolute;top:0;left:0;bottom:0;width:13px;background:linear-gradient(180deg,#0f766e,#0891b2,#0f766e);"></div>
+      <div style="position:absolute;top:0;right:0;bottom:0;width:13px;background:linear-gradient(180deg,#0f766e,#0891b2,#0f766e);"></div>
+      <div style="position:absolute;top:0;left:13px;right:13px;height:4px;background:linear-gradient(90deg,#0f766e,#0891b2,#0f766e);"></div>
+      <div style="position:absolute;bottom:0;left:13px;right:13px;height:4px;background:linear-gradient(90deg,#0f766e,#0891b2,#0f766e);"></div>
+      <div style="position:absolute;inset:20px;border:1.5px solid #0f766e;pointer-events:none;"></div>
+      <div style="position:absolute;inset:26px;border:0.5px solid rgba(15,118,110,.25);pointer-events:none;"></div>
+      <div style="position:absolute;top:15px;left:15px;width:11px;height:11px;background:#0f766e;transform:rotate(45deg);"></div>
+      <div style="position:absolute;top:15px;right:15px;width:11px;height:11px;background:#0f766e;transform:rotate(45deg);"></div>
+      <div style="position:absolute;bottom:15px;left:15px;width:11px;height:11px;background:#0f766e;transform:rotate(45deg);"></div>
+      <div style="position:absolute;bottom:15px;right:15px;width:11px;height:11px;background:#0f766e;transform:rotate(45deg);"></div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:64px;font-weight:900;color:rgba(15,118,110,.04);white-space:nowrap;pointer-events:none;font-family:Georgia,serif;user-select:none;">LEARNFORGE</div>
+
+      <!-- Body -->
+      <div style="position:relative;z-index:2;padding:34px 60px 28px;text-align:center;font-family:'Outfit',sans-serif;color:#111;">
+        <!-- Logo row -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:4px;">
+          <div style="width:48px;height:48px;background:linear-gradient(135deg,#0f766e,#0891b2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 3px 12px rgba(15,118,110,.3);">🔥</div>
+          <div style="text-align:left;">
+            <div style="font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:#0f766e;">LearnForge</div>
+            <div style="font-size:.55rem;letter-spacing:.15em;color:#6b7280;text-transform:uppercase;">Excellence in Professional Development</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin:11px 0;">
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#0f766e);"></div>
+          <div style="width:8px;height:8px;background:#0f766e;transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,#0f766e,transparent);"></div>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:1.65rem;font-weight:900;color:#111827;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Certificate of Completion</div>
+        <div style="font-size:.68rem;color:#6b7280;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;">This certificate is proudly presented to</div>
+        <div style="font-family:Georgia,serif;font-size:2.2rem;font-weight:700;color:#0f766e;margin:5px 0 11px;"><?= $enrolled&&$completed ? htmlspecialchars($_SESSION['name']??'Your Name') : 'Your Name Here' ?></div>
+        <div style="font-size:.68rem;color:#6b7280;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">for successfully completing the course</div>
+        <div style="font-size:1.05rem;font-weight:800;color:#1e40af;margin-bottom:3px;"><?= htmlspecialchars($course['title']) ?></div>
+        <div style="font-size:.68rem;color:#6b7280;margin-bottom:3px;">Duration: <?= htmlspecialchars($course['duration']??'3 Months') ?> &middot; Level: <?= htmlspecialchars($course['level']??'Beginner') ?></div>
+        <div style="font-size:.72rem;color:#374151;margin-bottom:3px;">Instructed by: <strong style="color:#0f766e;"><?= $instName ?></strong></div>
+        <div style="display:flex;align-items:center;gap:9px;margin:10px 0;">
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#0f766e);"></div>
+          <div style="width:8px;height:8px;background:#0f766e;transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,#0f766e,transparent);"></div>
+        </div>
+        <!-- Footer -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:5px;">
+          <div style="text-align:left;">
+            <div style="font-size:.56rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px;">Certificate No.</div>
+            <div style="font-family:'Courier New',monospace;font-size:.85rem;font-weight:700;color:#0f766e;"><?= htmlspecialchars($certNum) ?></div>
+            <div style="font-size:.56rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;margin-bottom:2px;">Date of Completion</div>
+            <div style="font-size:.76rem;font-weight:700;color:#374151;"><?= $certDate ?></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#0891b2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 3px 14px rgba(15,118,110,.35);margin:0 auto 3px;">🏆</div>
+            <div style="font-size:.56rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.1em;">Official Seal</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:Georgia,serif;font-size:.88rem;color:#0f766e;font-style:italic;margin-bottom:3px;"><?= $instName ?></div>
+            <div style="width:110px;height:1px;background:#374151;margin:0 0 3px auto;"></div>
+            <div style="font-size:.75rem;font-weight:700;color:#374151;"><?= $instName ?></div>
+            <div style="font-size:.58rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;">Course Instructor &middot; LearnForge</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="cert-modal-actions">
+    <div class="cert-modal-actions" style="margin-top:13px;">
       <?php if($enrolled&&$completed&&$cert_no): ?>
-        <a href="../certificate/download.php?course_id=<?= $id ?>" class="btn-dl">⬇️ Download Full PDF</a>
+        <a href="../certificate/download.php?course_id=<?= $id ?>" class="btn-dl" target="_blank">⬇️ Download PDF</a>
       <?php else: ?>
-        <button onclick="downloadSampleCert()" class="btn-dl">⬇️ Download PDF</button>
+        <button onclick="downloadSampleCert()" class="btn-dl">⬇️ Download Sample</button>
       <?php endif; ?>
       <button onclick="window.print()" class="btn-cl">🖨️ Print</button>
       <button onclick="closeCertPreview()" class="btn-cl">✕ Close</button>
@@ -594,5 +637,19 @@ function downloadSampleCert(){
   win.document.close();
 }
 </script>
+<?php
+// Show chat widget ONLY to enrolled students OR the course's own instructor
+$show_chat = false;
+if (isset($_SESSION['user_id'])) {
+    if ($enrolled) {
+        // Student enrolled in this course
+        $show_chat = true;
+    } elseif ($_SESSION['role'] === 'instructor' && isset($course['instructor_id']) && (int)$course['instructor_id'] === (int)$_SESSION['user_id']) {
+        // This is the instructor WHO OWNS this course
+        $show_chat = true;
+    }
+}
+if ($show_chat) include '../chat/chat.php';
+?>
 </body>
 </html>

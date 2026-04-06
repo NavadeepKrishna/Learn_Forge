@@ -1,0 +1,170 @@
+2026-04-05 23:27:07: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:07:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:07:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:07:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:07:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:07:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:07:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:07:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:07:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:07:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:07:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:07:   code: 'EADDRINUSE',
+2026-04-05 23:27:07:   errno: -4091,
+2026-04-05 23:27:07:   syscall: 'listen',
+2026-04-05 23:27:07:   address: '::',
+2026-04-05 23:27:07:   port: 3001
+2026-04-05 23:27:07: }
+2026-04-05 23:27:09: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:09:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:09:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:09:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:09:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:09:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:09:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:09:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:09:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:09:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:09:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:09:   code: 'EADDRINUSE',
+2026-04-05 23:27:09:   errno: -4091,
+2026-04-05 23:27:09:   syscall: 'listen',
+2026-04-05 23:27:09:   address: '::',
+2026-04-05 23:27:09:   port: 3001
+2026-04-05 23:27:09: }
+2026-04-05 23:27:11: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:11:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:11:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:11:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:11:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:11:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:11:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:11:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:11:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:11:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:11:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:11:   code: 'EADDRINUSE',
+2026-04-05 23:27:11:   errno: -4091,
+2026-04-05 23:27:11:   syscall: 'listen',
+2026-04-05 23:27:11:   address: '::',
+2026-04-05 23:27:11:   port: 3001
+2026-04-05 23:27:11: }
+2026-04-05 23:27:14: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:14:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:14:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:14:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:14:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:14:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:14:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:14:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:14:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:14:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:14:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:14:   code: 'EADDRINUSE',
+2026-04-05 23:27:14:   errno: -4091,
+2026-04-05 23:27:14:   syscall: 'listen',
+2026-04-05 23:27:14:   address: '::',
+2026-04-05 23:27:14:   port: 3001
+2026-04-05 23:27:14: }
+2026-04-05 23:27:16: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:16:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:16:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:16:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:16:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:16:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:16:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:16:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:16:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:16:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:16:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:16:   code: 'EADDRINUSE',
+2026-04-05 23:27:16:   errno: -4091,
+2026-04-05 23:27:16:   syscall: 'listen',
+2026-04-05 23:27:16:   address: '::',
+2026-04-05 23:27:16:   port: 3001
+2026-04-05 23:27:16: }
+2026-04-05 23:27:18: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:18:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:18:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:18:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:18:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:18:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:18:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:18:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:18:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:18:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:18:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:18:   code: 'EADDRINUSE',
+2026-04-05 23:27:18:   errno: -4091,
+2026-04-05 23:27:18:   syscall: 'listen',
+2026-04-05 23:27:18:   address: '::',
+2026-04-05 23:27:18:   port: 3001
+2026-04-05 23:27:18: }
+2026-04-05 23:27:21: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:21:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:21:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:21:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:21:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:21:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:21:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:21:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:21:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:21:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:21:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:21:   code: 'EADDRINUSE',
+2026-04-05 23:27:21:   errno: -4091,
+2026-04-05 23:27:21:   syscall: 'listen',
+2026-04-05 23:27:21:   address: '::',
+2026-04-05 23:27:21:   port: 3001
+2026-04-05 23:27:21: }
+2026-04-05 23:27:23: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:23:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:23:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:23:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:23:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:23:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:23:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:23:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:23:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:23:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:23:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:23:   code: 'EADDRINUSE',
+2026-04-05 23:27:23:   errno: -4091,
+2026-04-05 23:27:23:   syscall: 'listen',
+2026-04-05 23:27:23:   address: '::',
+2026-04-05 23:27:23:   port: 3001
+2026-04-05 23:27:23: }
+2026-04-05 23:27:25: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:25:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:25:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:25:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:25:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:25:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:25:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:25:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:25:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:25:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:25:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:25:   code: 'EADDRINUSE',
+2026-04-05 23:27:25:   errno: -4091,
+2026-04-05 23:27:25:   syscall: 'listen',
+2026-04-05 23:27:25:   address: '::',
+2026-04-05 23:27:25:   port: 3001
+2026-04-05 23:27:25: }
+2026-04-05 23:27:28: Error: listen EADDRINUSE: address already in use :::3001
+2026-04-05 23:27:28:     at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+2026-04-05 23:27:28:     at listenInCluster (node:net:2005:12)
+2026-04-05 23:27:28:     at Server.listen (node:net:2110:7)
+2026-04-05 23:27:28:     at Object.<anonymous> (C:\xampp\htdocs\skill-academy\chat\server.js:244:8)
+2026-04-05 23:27:28:     at Module._compile (node:internal/modules/cjs/loader:1812:14)
+2026-04-05 23:27:28:     at Object..js (node:internal/modules/cjs/loader:1943:10)
+2026-04-05 23:27:28:     at Module.load (node:internal/modules/cjs/loader:1533:32)
+2026-04-05 23:27:28:     at Module._load (node:internal/modules/cjs/loader:1335:12)
+2026-04-05 23:27:28:     at Object.<anonymous> (C:\Users\navad\AppData\Roaming\npm\node_modules\pm2\lib\ProcessContainerFork.js:33:23)
+2026-04-05 23:27:28:     at Module._compile (node:internal/modules/cjs/loader:1812:14) {
+2026-04-05 23:27:28:   code: 'EADDRINUSE',
+2026-04-05 23:27:28:   errno: -4091,
+2026-04-05 23:27:28:   syscall: 'listen',
+2026-04-05 23:27:28:   address: '::',
+2026-04-05 23:27:28:   port: 3001
+2026-04-05 23:27:28: }

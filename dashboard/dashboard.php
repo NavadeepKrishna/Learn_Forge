@@ -213,7 +213,7 @@ $avatarColor= $bgColors[$uid % count($bgColors)];
 .mcc-thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;border-bottom:1px solid var(--border);}
 .mcc-body{padding:14px 16px;}
 .mcc-body h4{font-size:.93rem;font-weight:700;margin-bottom:5px;}
-.mcc-body p{font-size:.78rem;color:var(--sub);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.mcc-body p{font-size:.78rem;color:var(--sub);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .prog-mini-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:4px;}
 .prog-mini{height:5px;background:var(--bg-input,#1a2235);border-radius:3px;overflow:hidden;margin-bottom:10px;}
 .prog-mini-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));}
@@ -364,6 +364,7 @@ $avatarColor= $bgColors[$uid % count($bgColors)];
         <h3>Quick Actions</h3>
         <div class="actions-row">
           <a href="../courses/list.php" class="action-btn primary">📚 Browse Courses</a>
+          <a href="leaderboard.php" class="action-btn ghost">🏆 Leaderboard</a>
           <?php if($role==='instructor'): ?>
           <a href="../courses/create.php" class="action-btn ghost">➕ Create Course</a>
           <?php endif; ?>
@@ -459,62 +460,69 @@ $avatarColor= $bgColors[$uid % count($bgColors)];
             <div style="padding:14px 18px;">
               <?php if(!empty($c['students'])): ?>
               <div style="font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">📊 Student Progress</div>
-              <form method="POST">
-                <input type="hidden" name="update_student_progress" value="1">
-                <table class="students-table">
-                  <thead>
-                    <tr>
-                      <th>Student</th>
-                      <th>Progress</th>
-                      <th>Status</th>
-                      <th>Update</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php foreach($c['students'] as $s): ?>
-                    <tr>
-                      <td>
-                        <div style="font-weight:600;"><?= htmlspecialchars($s['student_name']) ?></div>
-                        <div style="font-size:.7rem;color:var(--muted);"><?= htmlspecialchars($s['email']) ?></div>
-                      </td>
-                      <td>
-                        <div style="display:flex;align-items:center;gap:8px;">
-                          <div class="prog-sm"><div class="prog-sm-fill" style="width:<?= $s['progress'] ?>%;"></div></div>
-                          <span style="font-size:.75rem;font-weight:700;color:<?= $s['completed']?'var(--green)':'var(--sub)' ?>;"><?= $s['progress'] ?>%</span>
-                        </div>
-                      </td>
-                      <td>
-                        <?php if($s['completed']): ?>
-                        <span style="font-size:.72rem;font-weight:700;color:var(--green);background:rgba(16,185,129,.1);padding:2px 8px;border-radius:20px;">✅ Done</span>
-                        <?php else: ?>
-                        <span style="font-size:.72rem;color:var(--muted);">In Progress</span>
-                        <?php endif; ?>
-                      </td>
-                      <td>
-                        <div style="display:flex;gap:6px;align-items:center;">
-                          <input type="hidden" name="student_id" value="<?= (int)$s['student_id'] ?>">
-                          <input type="hidden" name="course_id" value="<?= (int)$c['id'] ?>">
-                          <select name="progress" class="prog-select" onchange="this.dataset.sid='<?= $s['student_id'] ?>'">
-                            <?php foreach([0,25,50,75,100] as $pv): ?>
-                            <option value="<?= $pv ?>" <?= $s['progress']==$pv?'selected':'' ?>><?= $pv ?>%</option>
-                            <?php endforeach; ?>
-                          </select>
-                          <button type="submit" class="btn-update-prog" onclick="setStudentProgress(this, <?= $s['student_id'] ?>, <?= $c['id'] ?>)">Save</button>
-                        </div>
-                      </td>
-                    </tr>
-                    <?php endforeach; ?>
-                  </tbody>
-                </table>
-              </form>
+              <table class="students-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach($c['students'] as $s): ?>
+                  <tr>
+                    <td>
+                      <div style="font-weight:600;"><?= htmlspecialchars($s['student_name']) ?></div>
+                      <div style="font-size:.7rem;color:var(--muted);"><?= htmlspecialchars($s['email']) ?></div>
+                    </td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="prog-sm"><div class="prog-sm-fill" style="width:<?= $s['progress'] ?>%;"></div></div>
+                        <span style="font-size:.75rem;font-weight:700;color:<?= $s['completed']?'var(--green)':'var(--sub)' ?>;"><?= $s['progress'] ?>%</span>
+                      </div>
+                    </td>
+                    <td>
+                      <?php if($s['completed']): ?>
+                      <span style="font-size:.72rem;font-weight:700;color:var(--green);background:rgba(16,185,129,.1);padding:2px 8px;border-radius:20px;">✅ Done</span>
+                      <?php else: ?>
+                      <span style="font-size:.72rem;color:var(--muted);">In Progress</span>
+                      <?php endif; ?>
+                    </td>
+                    <td>
+                      <!-- Each row has its OWN form so Save always submits the right student -->
+                      <form method="POST" style="display:flex;gap:6px;align-items:center;">
+                        <input type="hidden" name="update_student_progress" value="1">
+                        <input type="hidden" name="student_id" value="<?= (int)$s['student_id'] ?>">
+                        <input type="hidden" name="course_id"  value="<?= (int)$c['id'] ?>">
+                        <select name="progress" class="prog-select">
+                          <?php foreach([0,25,50,75,100] as $pv): ?>
+                          <option value="<?= $pv ?>" <?= (int)$s['progress']===$pv?'selected':'' ?>><?= $pv ?>%</option>
+                          <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn-update-prog">Save</button>
+                      </form>
+                    </td>
+                  </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
               <?php else: ?>
               <div style="text-align:center;padding:20px;color:var(--muted);font-size:.85rem;">No students enrolled yet.</div>
               <?php endif; ?>
-              <!-- MANAGE BUTTON -->
-              <div style="padding:10px 0 4px;border-top:1px solid var(--border);margin-top:10px;display:flex;gap:10px;">
-                <a href="../courses/course_detail.php?id=<?= (int)$c['id'] ?>" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--grad,linear-gradient(135deg,#10b981,#06b6d4));color:#fff;border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">👁 Preview</a>
-                <a href="../courses/manage_content.php?course_id=<?= (int)$c['id'] ?>" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3);border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">✏️ Manage</a>
-                <a href="instructor_manage.php?course_id=<?= (int)$c['id'] ?>" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);color:#818cf8;border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">⚙️ Manage Content</a>
+              <!-- MANAGE BUTTONS -->
+              <div style="padding:10px 0 4px;border-top:1px solid var(--border);margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                <?php
+                  $base = 'http://' . $_SERVER['HTTP_HOST'] . '/skill-academy';
+                ?>
+                <a href="<?= $base ?>/courses/course_detail.php?id=<?= (int)$c['id'] ?>"
+                   style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--grad,linear-gradient(135deg,#10b981,#06b6d4));color:#fff;border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">
+                  👁 Preview
+                </a>
+                <a href="<?= $base ?>/dashboard/instructor_manage.php?course_id=<?= (int)$c['id'] ?>"
+                   style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);color:#818cf8;border-radius:7px;font-size:.78rem;font-weight:700;text-decoration:none;">
+                  ⚙️ Manage Content
+                </a>
               </div>
             </div>
           </div>
@@ -540,7 +548,6 @@ function openDrawer(){document.getElementById('profileDrawer').classList.add('op
 function closeDrawer(){document.getElementById('profileDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');document.body.style.overflow='';}
 function switchDrawerTab(id,btn){document.querySelectorAll('.dtab-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('active'));document.getElementById('dtab-'+id).classList.add('active');btn.classList.add('active');}
 function tpw(id,btn){const f=document.getElementById(id);f.type=f.type==='password'?'text':'password';btn.textContent=f.type==='password'?'👁':'🙈';}
-function setStudentProgress(btn,sid,cid){const row=btn.closest('tr');row.querySelectorAll('input[name="student_id"]').forEach(i=>i.value=sid);row.querySelectorAll('input[name="course_id"]').forEach(i=>i.value=cid);}
 
 <?php if(isset($profileSaved)||$pw_success||$pw_error): ?>openDrawer();<?php if($pw_success||$pw_error): ?>switchDrawerTab('pw',document.querySelectorAll('.dtab')[1]);<?php endif; ?><?php endif; ?>
 <?php if($prog_msg): ?>switchTab('mycourses',document.getElementById('myTab'));<?php endif; ?>
